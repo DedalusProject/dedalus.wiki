@@ -1,6 +1,4 @@
-### Welcome to the Dedalus wiki! 
-
-Currently the wiki just hosts system-specific installation instructions. Other material is available in the [documentation](https://dedalus-project.readthedocs.io/en/latest/).
+Welcome to the Dedalus wiki! Currently the wiki just hosts system-specific installation instructions. Other material is available in the [documentation](https://dedalus-project.readthedocs.io/en/latest/).
 
 ### Current installation instructions (recently updated)
 
