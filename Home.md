@@ -4,4 +4,4 @@ Currently the wiki just hosts system-specific installation instructions. Other m
 
 ## Installation instructions
 
-1. [Flatiron Popeye]
+1. [Flatiron Institute clusters]
