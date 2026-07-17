@@ -1,4 +1,4 @@
-# Installation on Flatiron Institute's Popeye and Rusty clusters.
+# Flatiron's Popeye and Rusty clusters.
 
 ## Installation
 
