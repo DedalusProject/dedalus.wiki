@@ -1,6 +1,49 @@
 # Installation on Flatiron Institute's Popeye and Rusty clusters.
 
-**Note:** As of April 2025, the Dedalus main branch requires numpy > 2.0, requiring the use of the (currently alpha-stage) modules/2.4. This is available on Rusty but not Popeye yet.
+## Installation
 
-Following the system staff's recommendations, we suggest installing Dedalus in a Python virtual environment using the system-installed Python, MPI, and HDF5.
+Following the system staff's recommendations, we suggest installing Dedalus in a Python virtual environment using the system-installed Python, MPI, and HDF5:
+
+```
+# Load modules
+module load openmpi/5.0.6
+module load fftw/mpi-3.3.10
+module load hdf5/mpi-1.14.5
+module load python-mpi/3.12.9
+
+# Make virtual environment (change path/name as you like)
+export VENVDIR=~/software/venvs
+python3 -m venv --system-site-packages $VENVDIR/d3_312
+
+# Unload python as it messes up some paths
+module unload python-mpi
+
+# Activate virtual environment and upgrade some stuff
+source $VENVDIR/d3_312/bin/activate
+pip3 install --upgrade pip cython setuptools wheel mpi4py numpy scipy
+
+# Build and install Dedalus from local source
+CC=mpicc python3 setup.py build_ext --inplace --force
+pip3 install --no-build-isolation --editable .
+```
+
+## Startup
+
+Make a quick bash script which you can source from the command line or a slurm script to set everything up:
+
+```
+# Load modules (note: no python here)
+module load openmpi/5.0.6
+module load fftw/mpi-3.3.10
+module load hdf5/mpi-1.14.5
+
+# Activate virtual environment
+export VENVDIR=~/software/venvs
+source $VENVDIR/d3_312/bin/activate
+
+# Recommended settings
+export OMP_NUM_THREADS=1
+export HDF5_USE_FILE_LOCKING='FALSE'
+```
+
 
