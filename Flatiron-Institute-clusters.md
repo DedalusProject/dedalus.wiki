@@ -46,4 +46,19 @@ export OMP_NUM_THREADS=1
 export HDF5_USE_FILE_LOCKING='FALSE'
 ```
 
+## GPU support
+
+Include CUDA modules for installation/startup:
+
+```
+module load cuda/12.8.0
+module load cudnn/9.2.0.82-12
+```
+
+Install CuPy from pip in the virtual environment (note this can be done before or after building Dedalus):
+
+```
+pip install cupy-cuda12x
+```
+
 
