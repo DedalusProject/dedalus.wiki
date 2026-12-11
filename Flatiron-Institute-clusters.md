@@ -48,6 +48,8 @@ export HDF5_USE_FILE_LOCKING='FALSE'
 
 ## GPU support
 
+### NVIDIA
+
 Include CUDA modules for installation/startup:
 
 ```
@@ -61,4 +63,20 @@ Install CuPy from pip in the virtual environment (note this can be done before o
 pip install cupy-cuda12x
 ```
 
+### AMD
 
+Include ROCM modules for installation/startup:
+
+```
+export MODULEPATH=/mnt/home/gkrawezik/modules/rocky9:$MODULEPATH
+module load rocm/10.0.0
+```
+
+Install CuPy from pip in the virtual environment (note this can be done before or after building Dedalus):
+
+```
+export CUPY_INSTALL_USE_HIP=1
+export ROCM_HOME=/opt/rocm/
+export HCC_AMDGPU_TARGET=gfx942
+pip install cupy
+```
