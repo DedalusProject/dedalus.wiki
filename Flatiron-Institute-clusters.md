@@ -69,14 +69,14 @@ Include ROCM modules for installation/startup:
 
 ```
 export MODULEPATH=/mnt/home/gkrawezik/modules/rocky9:$MODULEPATH
-module load rocm/10.0.0
+module load rocm/10.2.0
 ```
 
 Install CuPy from pip in the virtual environment (note this can be done before or after building Dedalus):
 
 ```
 export CUPY_INSTALL_USE_HIP=1
-export ROCM_HOME=/opt/rocm/
+export ROCM_HOME=/mnt/home/gkrawezik/local/rocky9/rocm/10.2.0
 export HCC_AMDGPU_TARGET=gfx942
 pip install cupy
 ```
